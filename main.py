@@ -11,5 +11,4 @@ def main():
     ui.show()
 
 if __name__ == "__main__":
-    install()
     main()

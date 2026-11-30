@@ -2,13 +2,13 @@ from services.sobreviventeService import Services
 
 class Ui:
 
-    def __init__(self, sobreviventeService: Services):
+    def __init__(self):
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
             (2, "Entidade Leh", self.menu_entity_two),
             (3, "Entidade Gusta", self.menu_entity_three),
-        ] sobreviventeService = self.Services()
+        ]
 
     def show(self):
         while True:
@@ -57,7 +57,7 @@ class Ui:
                 idade = int(input("Coloque a idade do novo sobrevivente: "))
                 infectado = input("O sobrevivente está infectado? (s/n): ")
                 habilidade = input("Qual a habilidade do sobrevivente? (rapido/forte/hacker): ")
-                novo_sobrevivente = self.Services.create(nome, idade, infectado, habilidade)
+                novo_sobrevivente = self.sobreviventeService.create(nome, idade, infectado, habilidade)
                 
             except ValueError as e:
                 print(f"Erro: {e}")
@@ -65,11 +65,10 @@ class Ui:
             print(f"Sobrevivente criado com sucesso: {novo_sobrevivente}")
             
         if option == "2":
-            sobreviventes = self.Services.pesquisar_registros()
+            sobreviventes = self.sobreviventeService.pesquisar_registros()
             print(f"Todos os sobreviventes cadastrados: \n")
             print(sobreviventes)
-            
-        if option == "3":
+        
         
     def menu_entity_two(self):
         print("\n===== TEMA DA EQUIPE =====")
