@@ -1,4 +1,5 @@
 from interface.ui import Ui
+from install import install
 from database.repositorySobrevivente import SobreviventeRepository
 from services.sobreviventeService import Services
 
@@ -11,4 +12,5 @@ def main():
     ui.show()
 
 if __name__ == "__main__":
+    install()
     main()
