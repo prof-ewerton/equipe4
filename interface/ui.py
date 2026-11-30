@@ -1,15 +1,19 @@
-<<<<<<< HEAD
+
 from services.serviceNavio import Services
-=======
+
 from services.sobreviventeService import Services
-from database.repositorySobrevivente import SobreviventeRepository
+#from database.repositorySobrevivente import SobreviventeRepository#
+from services.serviceNavio import ServiceNavio
+
+
+
 
 class Ui:
 
-    def __init__(self, sobrevivente_service: Services, repository: SobreviventeRepository):
+    def __init__(self, sobrevivente_service: Services, navio_service: ServiceNavio):
         
-        self.sobrevivente_service = Services
-        self.repository = SobreviventeRepository
+        self.sobrevivente_service = sobrevivente_service
+        self.navio_service = navio_service
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
@@ -88,24 +92,50 @@ class Ui:
         
         
     def menu_entity_two(self):
-        print("\n===== Naufrágio =====")
-        print("= Navio ==")
-        nome = input("Digite o nome do Navio: ")
-        capacidade = int(input("Digite a capacidade do navio(KG): "))
-        tipoNavio = input("Digite o tipo do Navio: ")
-        
-        try:
-            navio = self.serviceNavio.create(nome, capacidade, tipoNavio)
-            print(f"CADASTRADO COM SUCESSO => ID = {navio.id}")
-            if navio.emViagem:
-                confirma = "SIM"
+        print("\n--- Menu Navio ---")
+            print("0 - Voltar")
+            print("1 - Cadastrar Navio")
+            print("2 - Deletar Navio")
+            print("3 - Deletar por escolha")
+
+            opcao = input("Escolha uma opção: ")
+
+            if opcao == "0":
+                break
+
+            elif opcao == "1":
+                try:
+                    nome = input("Nome do navio: ")
+                    capacidade = int(input("Capacidade: "))
+                    em_viagem = input("Está em viagem? (sim/não): ")
+                    tipo_navio = input("Tipo do navio (Passeio/Carga/Cruzeiro): ")
+
+                    navio = self.NavioService.create(nome, capacidade, em_viagem, tipo_navio)
+                    print(f"Navio '{navio.nome}' cadastrado com sucesso! (ID: {navio.id})")
+                except ValueError as e:
+                    print(f"Erro: {e}")
+            
+            elif opcao == "2":
+                try:
+                    id_navio = int(input("Digite o ID do navio que deseja deletar: "))
+                    escolha = input("Deseja de fato deletar? (s/n)")
+                    if escolha == "s":
+                        self.NavioService.delete(id_navio)
+                    print("Deleção bloqueada")
+                except ValueError as e:
+                    print(f"Erro: {e}")
+            elif opcao == "3":
+                try:
+                    escolha = (input("Digite o lote (Tipo/Boolean/Integer: "))
+                    escolhido = (input("Digite o registro: "))
+                    escolha = input("Deseja de fato deletar? (s/n)")
+                    if escolha == "s":
+                        self.NavioService.delete_by_choice(escolha, escolhido)
+                except ValueError as e:
+                    print(f"Erro: {e}")
+
             else:
-                confirma = "NÃO"
-            print(f"NOME: {navio.nome}// CAPACIDADE: {navio.capacidade} // TIPO: {navio.tipo} // EM VIAGEM? {confirma}")
-        
-        except:
-            raise ValueError("Ocorreu algum erro, tente novamente...")
-        
+                print("Opção inválida. Tente novamente.")
         
         
         
