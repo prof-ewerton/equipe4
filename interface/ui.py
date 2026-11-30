@@ -3,12 +3,14 @@ from services.sobreviventeService import Services
 class Ui:
 
     def __init__(self, sobrevivente_service: Services):
+        
+        self.sobrevivente_service = Services
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
             (2, "Entidade Leh", self.menu_entity_two),
             (3, "Entidade Gusta", self.menu_entity_three),
-        ] self.sobrevivente_service = Services
+        ]
 
     def show(self):
         while True:
@@ -71,7 +73,7 @@ class Ui:
             
         if option == "3":
             try:
-                id_sobrevivente = int(input("Digite o id do sobrevivente que vc quer buscar: "))
+                id_sobrevivente = input("Digite o id do sobrevivente que vc quer buscar: ")
                 sobrevivente = self.sobrevivente_service.pesquisar_registros_paginados(id_sobrevivente)
             except ValueError as e:
                 print(f"Erro: {e}")
