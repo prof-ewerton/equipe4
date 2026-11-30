@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 from services.serviceNavio import Services
+=======
+from services.sobreviventeService import Services
+from database.repositorySobrevivente import SobreviventeRepository
+
 class Ui:
 
-    def __init__(self):
+    def __init__(self, sobrevivente_service: Services, repository: SobreviventeRepository):
+        
+        self.sobrevivente_service = Services
+        self.repository = SobreviventeRepository
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
@@ -11,7 +19,7 @@ class Ui:
 
     def show(self):
         while True:
-            print("\n===== Naufrágio =====")
+            print("\n===== Navio Pirata =====")
 
             # Exibe as opções dinamicamente
             for number, description, action in self.MENU_OPTIONS:
@@ -37,12 +45,47 @@ class Ui:
                 print("Opção inválida. Tente novamente.")
 
     def menu_entity_one(self):
-        print("\n===== Naufrágio =====")
+        print("\n===== Navio Pirata =====")
         print("= sobrevivente ==")
-        while True:
-            print("Cadastrar sobrevivente -> 1")
+        
+        print("(0) - retornar ao menu principal")
+        print("(1) - cadastrar sobrevivente")
+        print("(2) - pesquisar registros de sobrevivente")
+        print("(3) - pesquisar registros de sobrevivente de forma paginada")
+        
+        option = input("Digite o que você quer fazer: ")
+        
+        if option == "0":
+            return
+        
+        if option == "1":
+            try:
+                nome = input("Coloque o nome do novo sobrevivente: ")
+                idade = int(input("Coloque a idade do novo sobrevivente: "))
+                infectado = input("O sobrevivente está infectado? (s/n): ")
+                habilidade = input("Qual a habilidade do sobrevivente? (rapido/forte/hacker): ")
+                novo_sobrevivente = self.sobrevivente_service.create(self, nome, idade, infectado, habilidade)
+                
+            except ValueError as e:
+                print(f"Erro: {e}")
+                
+            print(f"Sobrevivente criado com sucesso: {novo_sobrevivente}")
             
-            resposta = input("O que deseja fazer? ")
+        if option == "2":
+            sobreviventes = self.sobrevivente_service.pesquisar_registros(self)
+            print(f"Todos os sobreviventes cadastrados: \n")
+            print(sobreviventes)
+            
+        if option == "3":
+            try:
+                id_sobrevivente = input("Digite o id do sobrevivente que vc quer buscar: ")
+                sobrevivente = self.sobrevivente_service.pesquisar_registros_paginados(self, id_sobrevivente)
+            except ValueError as e:
+                print(f"Erro: {e}")
+            
+            print(f"Sobrevivente encontrado: {sobrevivente}")
+            
+        
         
     def menu_entity_two(self):
         print("\n===== Naufrágio =====")

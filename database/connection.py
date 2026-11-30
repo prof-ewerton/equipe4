@@ -7,4 +7,3 @@ def get_db_connection():
     return sqlite3.connect(db_path)
 
 
-

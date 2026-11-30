@@ -1,17 +1,35 @@
-from database.connection import get_db_connection()
-from entities.sobrevivente import Sobrevivente
+from database.connection import get_db_connection
+from contextlib import closing
 
-class CRUDsobrevivente:
+class SobreviventeRepository:
     
-    def create(self, sobrevivente):
-        connection = get_db_connection()
+    def create(self, nome, idade, infectado, habilidade):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
         
-        try:
-            cursor = connection.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""",
-            (sobrevivente.nome, sobrevivente.idade, sobrevivente.infectado))
+            cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade)
+                VALUES (?, ?, ?, ?)""", (nome, idade, infectado, habilidade))
             
-            connection.commit()
+            conexao.commit()
+            return cursor.latrowid()
+        
+    def pesquisar_registros(self):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
             
-            return cursor.lastrowid
-        finally:
-            connection.close()
+            cursor.execute("""
+                SELECT * FROM sobrevivente
+            """)
+            
+            sobreviventes = cursor.fetchall()
+            return sobreviventes
+        
+    def pesquisar_registros_paginados(self, id):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
+            
+            cursor.execute("""
+                SELECT * FROM sobrevivente WHERE id = ?""", (id,))
+            
+            sobrevivente = cursor.fetchone()
+            return sobrevivente
