@@ -3,11 +3,11 @@ from database.repositorySobrevivente import SobreviventeRepository
 from services.sobreviventeService import Services
 
 def main():
-    sobrevivente_repository = SobreviventeRepository()
+    repositorySobrevivente = SobreviventeRepository()
     
-    sobrevivente_service = Services(sobrevivente_repository)
+    sobreviventeService = Services(repositorySobrevivente)
     
-    ui = Ui(sobrevivente_service)
+    ui = Ui(sobreviventeService)
     ui.show()
 
 if __name__ == "__main__":
