@@ -1,7 +1,13 @@
 from interface.ui import Ui
+from database.repositorySobrevivente import SobreviventeRepository
+from services.sobreviventeService import Services
 
 def main():
-    ui = Ui()
+    repositorySobrevivente = SobreviventeRepository()
+    
+    sobreviventeService = Services(repositorySobrevivente)
+    
+    ui = Ui(sobreviventeService)
     ui.show()
 
 if __name__ == "__main__":
