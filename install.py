@@ -37,53 +37,22 @@ def install():
         
         
         
+        
+        cursor.execute("""DROP TABLE IF EXISTS sobrevivente""")
+    
+        
+        cursor.execute("""CREATE TABLE IF NOT EXISTS sobrevivente (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, idade INTEGER NOT NULL, infectado BOOLEAN, habilidade TEXT NOT NULL)""")
+        
+        cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""", ("Cruz", 19, 0, "rapido"))
+        cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""", ("leh", 20, 0, "forte"))
+        cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""", ("gusta", 20, 0, "hacker"))
+        cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""", ("João", 40, 0, "rapido"))
+        cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""", ("Marcelo", 30, 0, "forte"))
+        
+        
+        
+        
         conexao.commit()
-            
-    
-    
-    #"""finally:
-        #connection.close()
-        
-        
-        #cursor.execute()"""
-        
-      # """" cursor.execute("""CREATE TABLE IF NOT EXISTS sobrevivente (id INTEGER PRIMARY KEY AUTOINCREMENT,
-        #nome TEXT NOT NULL, idade INTEGER NOT NULL, infectado BOOLEAN, habilidade TEXT NOT NULL)""")""""
-        
-       # cursor.execute("""
-            #INSERT INTO sobrevivente (nome, idade, infectado, habilidade)
-                #VALUES
-                   # ("Cruz", 19, 0, "rapido")
-                    #("leh", 19, 0, "forte")
-                    #("gusta", 19, 0, "forte")
-                   # ("leh", 19, 0, "forte")
-                   # ("leh", 19, 0, "forte")
-        #""")
-        
-        #"""#
-
-    #try:
-        #connection.execute("""CREATE TABLE IF NOT EXISTS tesouro (id INTEGER PRIMARY KEY AUTOINCREMENT,
-        #nome TEXT NOT NULL, valor INTEGER NOT NULL, encontrado BOOLEAN NOT NULL DEFAULT 0, raridade TEXT NOT NULL)""")
-        #respostaTesouro = connection.execute("SELECT COUNT (*) FROM tesouro")
-        #resultadoTesouro = resposta.fetchall()[0]
-        #if resultadoTesouro == 0:
-            #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""",
-            #(tesouro.nome, tesouro.valor, tesouro.encontrado, tesouro.raridade))
-        #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""", ('Bau de madeira', 500 , False , 'pouco raro'))
-        #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""", ('Bau de ferro', 600 , False , 'medio raro'))
-        #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""", ('Bau de cobre', 700 , False , 'bastante raro'))
-        #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""", ('Bau de ouro', 800 , False , 'muito raro'))
-        #connection.execute("""INSERT INTO tesouro(nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)""", ('Bau de diamante', 900 , False , 'extremamente raro'))
-        
-    
-        #connection.commit()
-    #finally:
-        #connection.close()
-        
-        #"""
-        
-        #"""conexao.commit()""""
 
 if __name__ == "__main__":
     install()
