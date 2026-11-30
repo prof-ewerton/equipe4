@@ -4,6 +4,8 @@ from contextlib import closing
 def install():
     with closing(get_db_connection()) as conexao:
         cursor = conexao.cursor()
+        
+        """
         cursor.execute("""CREATE TABLE IF NOT EXISTS navio (id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL, capacidade INTEGER NOT NULL, emViagem BOOLEAN NOT NULL DEFAULT 0, tipoNavio TEXT NOT NULL)""")
         
@@ -25,6 +27,9 @@ def install():
     finally:
         connection.close()
         
+        """
+        cursor.execute()
+        
         cursor.execute("""CREATE TABLE IF NOT EXISTS sobrevivente (id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL, idade INTEGER NOT NULL, infectado BOOLEAN, habilidade TEXT NOT NULL)""")
         
@@ -37,6 +42,8 @@ def install():
                     ("leh", 19, 0, "forte")
                     ("leh", 19, 0, "forte")
         """)
+        
+        """
 
     try:
         connection.execute("""CREATE TABLE IF NOT EXISTS tesouro (id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -56,6 +63,10 @@ def install():
         connection.commit()
     finally:
         connection.close()
+        
+        """
+        
+        conexao.commit()
 
 if __name__ == "__main__":
     install()
