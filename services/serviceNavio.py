@@ -3,31 +3,38 @@ from entities.navio import Navio
 
 class ServiceNavio:
     
-    def __init(self, RepositoryNavio):
-        self.RepositoryNavio = RepositoryNavio
-        
+   def __init__(self, NavioRepository):
+        self.NavioRepository = NavioRepository
+
     def create(self, nome, capacidade, emViagem, tipoNavio):
-        tipos = ["Carga", "Passeio", "Cruzeiro"]
-        viajando = ["sim", "não"]
+        tipos = ["Passeio", "Carga", "Cruzeiro"]
+        resposta = ["sim", "não"]
         if not nome or not nome.strip():
-            raise ValueError("ERRO! Nome não informado.")
-        if not capacidade or int(capacidade) <=0 :
-            raise ValueError("ERRO! Capacidade deve ser informada e maior que zero")
+            raise ValueError("O nome não pode ser vazio")
+        
+        if not capacidade or int(capacidade) <=0:
+            raise ValueError("A capacidadedeve ser maior que zero")
+        
+        if not emViagem or not str(emViagem).strip():
+            raise ValueError("O estado do navio não pode ser vazio")
+        
         if not tipoNavio or not tipoNavio.strip():
-            raise ValueError("ERRO! Tipo do Navio não informado.")
-        if not emViagem or not emViagem.strip():
-            raise ValueError("ERRO!Não foi informado se o Navio está em viagem.")
-        tipo_formatado = tipoNavio.capitalize().strip()
+            raise ValueError("O nome não pode ser vazio")
+
+        tipo_formatado = str(tipoNavio).strip().capitalize()
         if tipo_formatado not in tipos:
-            raise ValueError("ERRO! O Navio deve estar entre as categorias: Carga, Passeio, Cruzeiro")
-        viagem_formatado = emViagem.lower().strip()
-        if viagem_formatado not in viajando:
-            raise ValueError("ERRO! Deve informar se o navio está viajando(sim)/(não)")
+            raise ValueError("O Navio deve estar entre as seguintes catergorias: Passeio/Carga/Navio") 
+
+        resposta_formatada = str(emViagem).strip().lower()
+        if resposta_formatada not in resposta:
+            raise ValueError("O estado do Navio deve estar sim/não")
         
-        navio = Navio(nome.strip(), int(capacidade), bool(viagem_formatado), tipo_formatado)
-        navio.id = self.RepositoryNavio.create(navio)
+        em_viagem_bool = True if resposta_formatada == "sim" else False
         
-        return navio.id
+        navio = Navio(nome.strip(), int(capacidade),
+        em_viagem_bool, tipo_formatado)
+        navio.id = self.NavioRepository.create(navio)
+        return navio
     
     def delete(self, id):
         if not id:
@@ -41,10 +48,12 @@ class ServiceNavio:
         restantes = self.RepositoryNavio.list_all()
         print(f"Restantes: {restantes}")
         
-if __name__ == "__main__":
-    repo = RepositoryNavio()
-    ser = ServiceNavio()
-    
-    
-    resposta = ser.create("terra", 250, "sim", "Cruzeiro")
-    print(f"feito id = {reposta}")
+    def delete_by_choice(self, escolha, escolhido):
+        if not escolha.strip():
+            raise ValueError("A escolha deve ser preenchido")
+        if not escolhido.strip():
+            raise ValueError("O escolhido deve ser preenchido")
+        self.RepositoryNavio.delete_by_choice(escolha, escolhido)
+        print(f"Deletado(s)! lote: {escolha} registro:{escolhido}")
+        restantes = self.RepositoryNavio.list_all()              
+        
