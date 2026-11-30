@@ -12,3 +12,14 @@ class SobreviventeRepository:
             
             conexao.commit()
             return cursor.latrowid()
+        
+    def pesquisar_registros(self):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
+            
+            cursor.execute("""
+                SELECT * FROM sobrevivente
+            """)
+            
+            sobreviventes = cursor.fetchall()
+            return sobreviventes
