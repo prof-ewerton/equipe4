@@ -72,6 +72,16 @@ class Ui:
             sobreviventes = self.sobrevivente_service.pesquisar_registros(self)
             print(f"Todos os sobreviventes cadastrados: \n")
             print(sobreviventes)
+            
+        if option == "3":
+            try:
+                id_sobrevivente = input("Digite o id do sobrevivente que vc quer buscar: ")
+                sobrevivente = self.sobrevivente_service.pesquisar_registros_paginados(id_sobrevivente)
+            except ValueError as e:
+                print(f"Erro: {e}")
+            
+            print(f"Sobrevivente encontrado: {sobrevivente}")
+            
         
         
     def menu_entity_two(self):

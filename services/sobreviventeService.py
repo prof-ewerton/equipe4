@@ -43,3 +43,27 @@ class Services:
     def pesquisar_registros(self):
         sobreviventes = self.repository.pesquisar_registros()
         return sobreviventes
+    
+    def pesquisar_registros_paginados(self, id):
+        try:
+            id = int(id)
+        except ValueError:
+            raise ValueError("O id tem que ser um número.")
+        
+        if id <= 0:
+            raise ValueError("O id não pode ser negativo.")
+        
+        
+        sobrevivente = self.repository.pesquisar_registros_paginados(id)
+        
+        if sobrevivente == None:
+            raise ValueError("Sobrevivente não encontrado")
+        
+        return sobrevivente
+            
+            
+            
+            
+            
+            
+            
