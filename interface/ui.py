@@ -2,17 +2,17 @@ from services.sobreviventeService import Services
 
 class Ui:
 
-    def __init__(self):
+    def __init__(self, sobreviventeService: Services):
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
             (2, "Entidade Leh", self.menu_entity_two),
             (3, "Entidade Gusta", self.menu_entity_three),
-        ]
+        ] sobreviventeService = self.Services()
 
     def show(self):
         while True:
-            print("\n===== Naufrágio =====")
+            print("\n===== Navio Pirata =====")
 
             # Exibe as opções dinamicamente
             for number, description, action in self.MENU_OPTIONS:
@@ -38,21 +38,38 @@ class Ui:
                 print("Opção inválida. Tente novamente.")
 
     def menu_entity_one(self):
-        print("\n===== Naufrágio =====")
+        print("\n===== Navio Pirata =====")
         print("= sobrevivente ==")
-        while True:
-            print("Cadastrar sobrevivente -> 1")
-            
-            resposta = input("O que deseja fazer? ")
-            
-            if resposta == 1:
-                nome = input("Digite o nome do sobrevivente a ser cadastrado: ")
-                idade = int(input("Digite a idade do sobrevivente a ser cadastrado: "))
-                habilidade = input("Digite a habilidade do sobrevivente a ser cadastrado: ")
+        
+        print("(0) - retornar ao menu principal")
+        print("(1) - cadastrar sobrevivente")
+        print("(2) - pesquisar registros de sobrevivente")
+        print("(3) - pesquisar registros de sobrevivente de forma paginada")
+        
+        option = input("Digite o que você quer fazer: ")
+        
+        if option == "0":
+            return
+        
+        if option == "1":
+            try:
+                nome = input("Coloque o nome do novo sobrevivente: ")
+                idade = int(input("Coloque a idade do novo sobrevivente: "))
+                infectado = input("O sobrevivente está infectado? (s/n): ")
+                habilidade = input("Qual a habilidade do sobrevivente? (rapido/forte/hacker): ")
+                novo_sobrevivente = self.Services.create(nome, idade, infectado, habilidade)
                 
-                criar = services.create(nome, idade, habilidade)
-                print(f"Sobrevivente cadastrado! ID: {criar_id}")
-                break
+            except ValueError as e:
+                print(f"Erro: {e}")
+                
+            print(f"Sobrevivente criado com sucesso: {novo_sobrevivente}")
+            
+        if option == "2":
+            sobreviventes = self.Services.pesquisar_registros()
+            print(f"Todos os sobreviventes cadastrados: \n")
+            print(sobreviventes)
+            
+        if option == "3":
         
     def menu_entity_two(self):
         print("\n===== TEMA DA EQUIPE =====")
