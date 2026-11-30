@@ -23,3 +23,13 @@ class SobreviventeRepository:
             
             sobreviventes = cursor.fetchall()
             return sobreviventes
+        
+    def pesquisar_registros_paginados(self, id):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
+            
+            cursor.execute("""
+                SELECT * FROM sobrevivente WHERE id = ?""", (id,))
+            
+            sobrevivente = cursor.fetchone()
+            return sobrevivente
