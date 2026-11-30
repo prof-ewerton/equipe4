@@ -1,17 +1,16 @@
-from database.connection import get_db_connection()
+from database.connection import get_db_connection
 from entities.tesouro import Tesouro
 
 class CrudTesouro:
-        def create(self, tesouro):
+        #def create(self, tesouro):
             
-        connection = get_db_connection()
-        try:
-            cursor = connection.execute("INSERT INTO tesouro (nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)",(tesouro.nome, tesouro.valor, tesouro.encontrado, tesouro.raridade))            
-            connection.commit()
+        #with closing(get_db_connection()) as conexao:
+         #   cursor = conexao.cursor()
+          #  cursor.execute("INSERT INTO tesouro (nome, valor, encontrado, raridade) VALUES (?, ?, ?, ?)",(tesouro.nome, tesouro.valor, tesouro.encontrado, tesouro.raridade))            
+           # connection.commit()
             
-            return cursor.lastrowid
-        finally:
-            connection.close()
+            #return cursor.lastrowid
+ 
         
         def update(self, tesouro):
             with closing(get_db_connection()) as conexao:
