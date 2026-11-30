@@ -1,6 +1,10 @@
 import sqlite3
+from pathlib import Path
+
+db_path = Path(__file__).resolve().parent/"lehjmgus.db"
 
 def get_db_connection():
-    connection = sqlite3.connect('LehJmGus.db')
-    return connection
+    return sqlite3.connect(db_path)
+
+
 
