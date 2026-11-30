@@ -43,21 +43,3 @@ class RepositoryNavio:
                 cursor.execute("""DELETE FROM navio WHERE capacidade= ?""", (escolhido,))            
             connection.commit()
             
-
-if __name__ == "__main__":
-    repo = RepositoryNavio()
-
-    escolha = "Integer"
-
-    lista = repo.list_all()
-    for i in lista:
-        if escolha == "Integer":
-            repo.delete_by_choice(escolha,300)
-        
-    
-    lista2 = repo.list_all()
-    for i in lista:
-        print(i)
-        
-            
-     
