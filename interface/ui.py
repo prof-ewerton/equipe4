@@ -93,49 +93,49 @@ class Ui:
         
     def menu_entity_two(self):
         print("\n--- Menu Navio ---")
-            print("0 - Voltar")
-            print("1 - Cadastrar Navio")
-            print("2 - Deletar Navio")
-            print("3 - Deletar por escolha")
+        print("0 - Voltar")
+        print("1 - Cadastrar Navio")
+        print("2 - Deletar Navio")
+        print("3 - Deletar por escolha")
 
-            opcao = input("Escolha uma opção: ")
+        opcao = input("Escolha uma opção: ")
 
-            if opcao == "0":
-                break
+        if opcao == "0":
+            print("encerrando...")
 
-            elif opcao == "1":
-                try:
-                    nome = input("Nome do navio: ")
-                    capacidade = int(input("Capacidade: "))
-                    em_viagem = input("Está em viagem? (sim/não): ")
-                    tipo_navio = input("Tipo do navio (Passeio/Carga/Cruzeiro): ")
+        elif opcao == "1":
+            try:
+                nome = input("Nome do navio: ")
+                capacidade = int(input("Capacidade: "))
+                em_viagem = input("Está em viagem? (sim/não): ")
+                tipo_navio = input("Tipo do navio (Passeio/Carga/Cruzeiro): ")
 
-                    navio = self.NavioService.create(nome, capacidade, em_viagem, tipo_navio)
-                    print(f"Navio '{navio.nome}' cadastrado com sucesso! (ID: {navio.id})")
-                except ValueError as e:
-                    print(f"Erro: {e}")
+                navio = self.NavioService.create(nome, capacidade, em_viagem, tipo_navio)
+                print(f"Navio '{navio.nome}' cadastrado com sucesso! (ID: {navio.id})")
+            except ValueError as e:
+                print(f"Erro: {e}")
             
-            elif opcao == "2":
-                try:
-                    id_navio = int(input("Digite o ID do navio que deseja deletar: "))
-                    escolha = input("Deseja de fato deletar? (s/n)")
-                    if escolha == "s":
-                        self.NavioService.delete(id_navio)
-                    print("Deleção bloqueada")
-                except ValueError as e:
-                    print(f"Erro: {e}")
-            elif opcao == "3":
-                try:
-                    escolha = (input("Digite o lote (Tipo/Boolean/Integer: "))
-                    escolhido = (input("Digite o registro: "))
-                    escolha = input("Deseja de fato deletar? (s/n)")
-                    if escolha == "s":
-                        self.NavioService.delete_by_choice(escolha, escolhido)
-                except ValueError as e:
-                    print(f"Erro: {e}")
+        elif opcao == "2":
+            try:
+                id_navio = int(input("Digite o ID do navio que deseja deletar: "))
+                escolha = input("Deseja de fato deletar? (s/n)")
+                if escolha == "s":
+                    self.NavioService.delete(id_navio)
+                print("Deleção bloqueada")
+            except ValueError as e:
+                print(f"Erro: {e}")
+        elif opcao == "3":
+            try:
+                escolha = (input("Digite o lote (Tipo/Boolean/Integer: "))
+                escolhido = (input("Digite o registro: "))
+                escolha = input("Deseja de fato deletar? (s/n)")
+                if escolha == "s":
+                    self.NavioService.delete_by_choice(escolha, escolhido)
+            except ValueError as e:
+                print(f"Erro: {e}")
 
-            else:
-                print("Opção inválida. Tente novamente.")
+        else:
+            print("Opção inválida. Tente novamente.")
         
         
         

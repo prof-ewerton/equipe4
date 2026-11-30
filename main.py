@@ -2,6 +2,8 @@ from interface.ui import Ui
 from install import install
 from database.repositorySobrevivente import SobreviventeRepository
 from services.sobreviventeService import Services
+from database.repositoryNavio import RepositoryNavio
+from services.ServiceNavio import ServiceNavio
 
 def main():
     repositorySobrevivente = SobreviventeRepository()
