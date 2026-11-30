@@ -39,3 +39,7 @@ class Services:
             infectado = infectado,
             habilidade = habilidade
             )
+        
+    def pesquisar_registros(self):
+        sobreviventes = self.repository.pesquisar_registros()
+        return sobreviventes
