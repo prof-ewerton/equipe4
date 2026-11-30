@@ -1,3 +1,5 @@
+from services.sobreviventeService import Services
+
 class Ui:
 
     def __init__(self):
@@ -10,7 +12,7 @@ class Ui:
 
     def show(self):
         while True:
-            print("\n===== TEMA DA EQUIPE =====")
+            print("\n===== Naufrágio =====")
 
             # Exibe as opções dinamicamente
             for number, description, action in self.MENU_OPTIONS:
@@ -36,8 +38,21 @@ class Ui:
                 print("Opção inválida. Tente novamente.")
 
     def menu_entity_one(self):
-        print("\n===== TEMA DA EQUIPE =====")
-        print("= tema do estudante ==")
+        print("\n===== Naufrágio =====")
+        print("= sobrevivente ==")
+        while True:
+            print("Cadastrar sobrevivente -> 1")
+            
+            resposta = input("O que deseja fazer? ")
+            
+            if resposta == 1:
+                nome = input("Digite o nome do sobrevivente a ser cadastrado: ")
+                idade = int(input("Digite a idade do sobrevivente a ser cadastrado: "))
+                habilidade = input("Digite a habilidade do sobrevivente a ser cadastrado: ")
+                
+                criar = services.create(nome, idade, habilidade)
+                print(f"Sobrevivente cadastrado! ID: {criar_id}")
+                break
         
     def menu_entity_two(self):
         print("\n===== TEMA DA EQUIPE =====")
