@@ -1,17 +1,14 @@
 from database.connection import get_db_connection
-from entities.sobrevivente import Sobrevivente
+from contextlib import closing
 
-class CRUDsobrevivente:
+class SobreviventeRepository:
     
-    def create(self, sobrevivente):
-        connection = get_db_connection()
+    def create(self, nome, idade, infectado, habilidade):
+        with closing(get_db_connection()) as conexao:
+            cursor = conexao.cursor()
         
-        try:
-            cursor = connection.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade) VALUES (?, ?, ?, ?)""",
-            (sobrevivente.nome, sobrevivente.idade, sobrevivente.infectado))
+            cursor.execute("""INSERT INTO sobrevivente (nome, idade, infectado, habilidade)
+                VALUES (?, ?, ?, ?)""", (nome, idade, infectado, habilidade))
             
-            connection.commit()
-            
-            return cursor.lastrowid
-        finally:
-            connection.close()
+            conexao.commit()
+            return cursor.latrowid()
