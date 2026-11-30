@@ -8,7 +8,7 @@ def main():
     
     sobreviventeService = Services(repositorySobrevivente)
     
-    ui = Ui(sobreviventeService)
+    ui = Ui(sobreviventeService, repositorySobrevivente)
     ui.show()
 
 if __name__ == "__main__":
