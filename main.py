@@ -8,7 +8,10 @@ def main():
     
     sobreviventeService = Services(repositorySobrevivente)
     
-    ui = Ui(sobreviventeService, repositorySobrevivente)
+    navio_repository = RepositoryNavio()
+    navio_service - ServiceNavio(navio_service)
+    
+    ui = Ui(sobreviventeService,navio_service)
     ui.show()
 
 if __name__ == "__main__":
