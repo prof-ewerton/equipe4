@@ -1,10 +1,12 @@
 from services.sobreviventeService import Services
+from services.serviceTesouro import Service
 
 class Ui:
 
-    def __init__(self, sobrevivente_service: Services):
+    def __init__(self, sobrevivente_service: Services, tesouro_service: Service):
         
         self.sobrevivente_service = Services
+        self.tesouro_service = Service
 
         self.MENU_OPTIONS = [
             (1, "Sobrevivente", self.menu_entity_one),
@@ -77,5 +79,30 @@ class Ui:
         print("= tema do estudante ==")
         
     def menu_entity_three(self):
-        print("\n===== TEMA DA EQUIPE =====")
-        print("= tema do estudante ==")
+        print("\n===== Navio Pirata =====")
+        print("= tesouro ==")
+        print("(0) - retornar ao menu principal")
+        print("(1) - cadastrar tesouro")
+        print("(2) - atualizar tesouro")
+        
+        
+        option = input("Digite o que deseja fazer: ")
+        if option == "0":
+            return
+        
+        if option == "1":
+            return
+        
+        if option == "2":
+            try:
+                id_tesouro = int(input("digite o id que deseja alterar: "))
+                nome = input("digite o novo nome: ")
+                valor = int(input("digite o novo valor: "))
+                encontrado = input("digite se foi encontrado (s / n): ")
+                raridade = input("digite a raridade (comum, raro, lenda): ")
+                encontrado_bool = encontrado == "s"
+                atualizado = self.tesouro_service.atualizar(id_tesouro, nome, valor, encontrado_bool, raridade)
+            except ValueError as e:
+                print(f"Erro: {e}")
+            
+            print(f"O resultado da atualização foi: {atualizado}")
