@@ -41,7 +41,7 @@ class Services:
             )
         
     def pesquisar_registros(self):
-        sobreviventes = self.repository.pesquisar_registros()
+        sobreviventes = self.repository.pesquisar_registros(self)
         return sobreviventes
     
     def pesquisar_registros_paginados(self, id):
@@ -54,7 +54,7 @@ class Services:
             raise ValueError("O id não pode ser negativo.")
         
         
-        sobrevivente = self.repository.pesquisar_registros_paginados(id)
+        sobrevivente = self.repository.pesquisar_registros_paginados(self, id)
         
         if sobrevivente == None:
             raise ValueError("Sobrevivente não encontrado")

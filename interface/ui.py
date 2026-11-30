@@ -1,11 +1,13 @@
 from services.sobreviventeService import Services
 from services.serviceTesouro import Service
+from database.repositorySobrevivente import SobreviventeRepository
 
 class Ui:
 
-    def __init__(self, sobrevivente_service: Services, tesouro_service: Service):
+    def __init__(self, sobrevivente_service: Services, repository: SobreviventeRepository, tesouro_service: Service):
         
         self.sobrevivente_service = Services
+        self.repository = SobreviventeRepository
         self.tesouro_service = Service
 
         self.MENU_OPTIONS = [
@@ -61,7 +63,7 @@ class Ui:
                 idade = int(input("Coloque a idade do novo sobrevivente: "))
                 infectado = input("O sobrevivente está infectado? (s/n): ")
                 habilidade = input("Qual a habilidade do sobrevivente? (rapido/forte/hacker): ")
-                novo_sobrevivente = self.sobrevivente_service.create(nome, idade, infectado, habilidade)
+                novo_sobrevivente = self.sobrevivente_service.create(self, nome, idade, infectado, habilidade)
                 
             except ValueError as e:
                 print(f"Erro: {e}")
@@ -76,7 +78,7 @@ class Ui:
         if option == "3":
             try:
                 id_sobrevivente = input("Digite o id do sobrevivente que vc quer buscar: ")
-                sobrevivente = self.sobrevivente_service.pesquisar_registros_paginados(id_sobrevivente)
+                sobrevivente = self.sobrevivente_service.pesquisar_registros_paginados(self, id_sobrevivente)
             except ValueError as e:
                 print(f"Erro: {e}")
             
