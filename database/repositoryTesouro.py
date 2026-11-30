@@ -12,3 +12,10 @@ class CrudTesouro:
             return cursor.lastrowid
         finally:
             connection.close()
+        
+        def update(self, tesouro):
+            with closing(get_db_connection()) as conexao:
+                cursor = conexao.cursor()
+                cursor.execute("""UPDATE tesouroSET nome = ?, valor = ?, encontrado = ?, raridade = ?WHERE id = ?""",(tesouro.nome,tesouro.valor,int(tesouro.encontrado),tesouro.raridade,tesouro.id,),)
+            conexao.commit()
+            return cursor.rowcount > 0
